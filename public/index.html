@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Airwave · Gesture instrument</title><link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script></head>
+<body>
+<header><nav>
+  <h1><img src="mark.svg" alt="">Airwave</h1>
+  <span class="connection"><i class="dot"></i><span id="connection" role="status">Connecting…</span></span>
+  <div class="actions">
+    <button id="help" class="plain" aria-label="How to play"><i data-icon="circle-help"></i><span>How to play</span></button>
+    <button id="sound" aria-label="Toggle sound" aria-pressed="false"><i data-icon="volume-x"></i><span>Sound off</span></button>
+    <button id="camera" class="primary" aria-pressed="false"><i data-icon="video"></i><span>Start camera</span></button>
+  </div>
+</nav></header>
+<main>
+  <div id="message" role="status" hidden></div>
+  <div class="zones">
+    <section class="panel" id="left">
+      <div class="heading"><h2><i data-icon="palette"></i>Color</h2><output id="hex"><b></b><span>#967AFF</span></output></div>
+      <p>Pinch to pick a color or slide the brightness.</p>
+      <div class="surface" id="paint">
+        <div id="dial"><div id="wheel" tabindex="0" role="application" aria-label="Color wheel. Use arrow keys to move the selector."><div class="picker"></div></div></div>
+        <div id="brightness"><i data-icon="sun"></i>
+          <div id="track" tabindex="0" role="slider" aria-orientation="vertical" aria-label="Brightness" aria-valuemin="1" aria-valuemax="100"><div id="handle"></div></div>
+          <output id="percent">47%</output>
+        </div>
+      </div>
+      <div class="handcursor" hidden></div>
+    </section>
+    <section class="panel" id="right">
+      <div class="heading"><h2><i data-icon="audio-lines"></i>Theremin</h2><output class="note"><strong id="note"></strong><span id="freq"></span></output></div>
+      <p>Move up for pitch, right for speed. Pinch to mute.</p>
+      <div class="surface" id="pad" tabindex="0" role="application" aria-label="Theremin. Drag or hold arrow keys to play.">
+        <canvas id="wave"></canvas>
+        <div class="axes"><span>↑ PITCH</span><span>SPEED →</span></div>
+        <div class="coordinate"><span id="speed"></span></div>
+      </div>
+      <div class="handcursor" hidden></div>
+    </section>
+  </div>
+  <section id="preview" class="panel">
+    <div class="heading">
+      <h2><i data-icon="radio"></i>Peek <small id="count"></small></h2>
+      <div id="modes" role="group" aria-label="Light effect">
+        <button data-fx="15"><i data-icon="waves"></i>Wave</button>
+        <button data-fx="92"><i data-icon="orbit"></i>Comet</button>
+        <button data-fx="10"><i data-icon="move-horizontal"></i>Scan</button>
+        <button data-fx="20"><i data-icon="sparkles"></i>Sparkle</button>
+        <button data-fx="0"><i data-icon="circle"></i>Solid</button>
+      </div>
+      <button id="power" aria-label="LED power" title="LED power"><i data-icon="power"></i></button>
+    </div>
+    <div id="strip"><canvas id="peek"></canvas><button id="resume" hidden>Show Peek here</button></div>
+  </section>
+  <footer><div><i data-icon="mouse-pointer-2"></i><span id="hint">Drag either control with your mouse, or start the camera to use your hands.</span></div>
+    <button hidden id="release" title="Stop gestures and return control to WLED">Return to WLED</button>
+    <a id="board" hidden target="_blank" rel="noopener noreferrer">WLED <span></span><i data-icon="arrow-up-right"></i></a>
+  </footer>
+</main>
+<div id="monitor" hidden><video muted autoplay playsinline></video><div></div><output></output></div>
+<dialog>
+  <div class="heading"><h2>How to play</h2><button id="close" aria-label="Close"><i data-icon="x"></i></button></div>
+  <p>Start the camera and allow access. Stand back until your hands fit in the preview. It works like a mirror. Use one hand on each side or move one between sides.</p>
+  <h3>Left · Color</h3><p>Aim your index finger. Pinch your thumb and finger together to grab the wheel or brightness slider. Release to keep your choice.</p>
+  <h3>Right · Theremin</h3><p>Move up to raise the pitch and change the light effect’s intensity. Move right to speed up the lights and brighten the tone. Spread thumb and finger for more volume. Pinch to silence the sound.</p>
+  <h3>Peek · Live from your ESP32</h3><p>Pick Wave to start. Airwave keeps motion smooth while you play. Solid holds your color still. Choose Return to WLED to stop streaming and let the board run on its own. WLED sends Peek to one viewer at a time. If you switch tabs, use “Show Peek here” to bring it back.</p>
+  <p>Try dragging or touching either side without a camera. Turn on Sound to hear the theremin. Press Escape to stop the camera and sound.</p>
+  <small>Camera images stay on this device. Only lighting settings go to WLED.</small>
+</dialog>
+</body></html>

@@ -1,0 +1,26 @@
+{
+  "name": "airwave",
+  "version": "1.0.0",
+  "description": "Control WLED lights and play a theremin with two hands and a webcam.",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "start": "node server.mjs",
+    "setup": "node scripts/model.mjs",
+    "test:browser": "node check.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@fontsource/ibm-plex-mono": "^6.0.0",
+    "@mediapipe/tasks-vision": "^1.5.0",
+    "lucide-static": "^1.96.0",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
